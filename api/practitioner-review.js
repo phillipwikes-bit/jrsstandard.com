@@ -14,6 +14,9 @@ export const config = { runtime: 'edge' };
 
 const SB = 'https://pjzxkeviouofdseagvpf.supabase.co';
 const RECORDS = ['AR-82'];
+// Proposed cutoff; release requires owner approval.
+const STUDY_CLOSE_AT = Date.parse('2026-11-30T00:00:00Z');
+const isResearchRow = row => row.source === 'practitioner-review' || row.source === 'practitioner-review-tap';
 const RELY = ['', 'Yes', 'Not without more', 'No'];
 const YEARS = ['', 'Under 2', '2 to 5', '6 to 10', 'Over 10'];
 const ROLES = ['', 'AI governance', 'Investigations or HR', 'Civil rights, EEO or fair housing', 'Public records or government administration', 'Legal or eDiscovery', 'Audit, risk or compliance', 'Fraud examination', 'Organizational psychology or research', 'Other'];
@@ -32,6 +35,9 @@ export default async function handler(req) {
   if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
 
   let b; try { b = await req.json(); } catch (e) { return json({ error: 'invalid_json' }, 400); }
+
+  if (!b || typeof b !== 'object' || Array.isArray(b)) return json({ error: 'invalid_json' }, 400);
+  if (b.kind !== 'pilot-interest' && Date.now() >= STUDY_CLOSE_AT) return json({ error: 'study_closed' }, 410);
 
   // Honeypot: a filled hidden field is an automated submission. Accept quietly
   // so the sender learns nothing, and store nothing.
@@ -144,10 +150,19 @@ async function relayOwnerAlert(row, alert) {
 }
 
 async function insertRow(row, alert) {
+  if (isResearchRow(row) && Date.now() >= STUDY_CLOSE_AT) return json({ error: 'study_closed' }, 410);
   const H = serviceHeaders();
   if (!H) return json({ error: 'service_key_missing' }, 503);
   const res = await fetch(SB + '/rest/v1/pilot_contacts', { method: 'POST', headers: H, body: JSON.stringify(row) });
-  if (!res.ok) return json({ error: 'db_insert_failed', status: res.status }, 502);
+  if (!res.ok) {
+    // The database cutoff trigger is authoritative for in-flight requests.
+    // Only its specific rejection becomes a study-closed response.
+    if (isResearchRow(row) && res.status === 400) {
+      const detail = await res.json().catch(() => ({}));
+      if (detail.code === 'P0001' && detail.message === 'practitioner_study_closed') return json({ error: 'study_closed' }, 410);
+    }
+    return json({ error: 'db_insert_failed', status: res.status }, 502);
+  }
   // Await bounded delivery attempt after durable capture; provider acceptance
   // is not mailbox delivery. Never expose delivery status to public visitors.
   if (alert) await relayOwnerAlert(row, alert);

@@ -154,6 +154,7 @@ button.tap{font-weight:600}
 </head>
 <body>
 <div class="topbar"><span>Decision Spellcheck</span></div>
+<section id="study-closed-notice" hidden style="max-width:680px;margin:32px auto;padding:16px" role="status"><h1>This practitioner study has closed.</h1><p>Thank you for your interest. We are no longer accepting research responses. If you requested the free prototype, your request will be handled separately.</p><p>For a separate pilot or licensing inquiry, email <a href="mailto:info@jrsstandard.com" style="color:var(--accent)">info@jrsstandard.com</a>.</p></section>
 <main>
 <div class="eyebrow">3 quick questions &middot; under 5 minutes &middot; free copy of the prototype</div>
 <h1>Would you rely on this record?</h1>
@@ -247,6 +248,18 @@ button.tap{font-weight:600}
 </main>
 <script>
 var RECORD_ID = 'AR-82';
+var STUDY_CLOSE_AT = Date.parse('2026-11-30T00:00:00Z'), studyClosed = false;
+function showStudyClosed(){
+  studyClosed = true;
+  var main = document.querySelector('main'), done = document.getElementById('thanks'), notice = document.getElementById('study-closed-notice'), jump = document.getElementById('jump');
+  if (notice) notice.hidden = false;
+  if (jump) { jump.hidden = true; jump.style.display = 'none'; }
+  // A visitor who already completed a review can still submit a separate pilot inquiry.
+  if (main && !(done && !done.hidden)) { main.hidden = true; main.style.display = 'none'; }
+}
+function researchClosed(){ if(studyClosed || Date.now() >= STUDY_CLOSE_AT){ showStudyClosed(); return true; } return false; }
+setInterval(researchClosed,1000);
+researchClosed();
 function jrsSanitizeCheck(text){
   var patterns=[
     {re:/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, label:'email address'},
@@ -280,7 +293,7 @@ var RID=(function(){ try{ var a=new Uint8Array(12); crypto.getRandomValues(a); r
 /* ?src=test on the link marks the owner's own checks so they are not counted. */
 var SRC=''; try{ SRC=(new URLSearchParams(window.location.search).get('src')||'').slice(0,40); }catch(e){ SRC=''; }
 function saveTap(rely){
-  if(typeof fetch!=='function') return;
+  if(researchClosed() || typeof fetch!=='function') return;
   fetch('/api/practitioner-review',{ method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true,
     body:JSON.stringify({ kind:'tap', record_id:RECORD_ID, rid:RID, rely:rely, src:SRC }) }).catch(function(){ /* the full answer is still sent at the end */ });
 }
@@ -300,6 +313,7 @@ showStep(1);
   var taps=document.querySelectorAll('button.tap');
   for(var i=0;i<taps.length;i++){
     taps[i].addEventListener('click', function(){
+      if(researchClosed()) return;
       RELY=this.getAttribute('data-rely')||'';
       for(var j=0;j<taps.length;j++) taps[j].classList.remove('sel');
       this.classList.add('sel');
@@ -346,6 +360,7 @@ showStep(1);
 var form=document.getElementById('f');
 if(form){ form.addEventListener('submit', function(e){
   e.preventDefault();
+  if(researchClosed()) return;
   var msg=document.getElementById('msg'), btn=document.getElementById('go');
   var answer=val('answer'), email=val('email');
   if(answer.length < 8){ showStep(2); if(msg) msg.textContent='Please add a line about what you could not confirm.'; return; }
@@ -361,6 +376,7 @@ if(form){ form.addEventListener('submit', function(e){
       // A 4xx means the server read the answer and declined it: say why and let
       // the person fix it. Only an outage or server error falls through to the
       // save-a-copy path below.
+      if(r.status === 410){ showStudyClosed(); return null; }
       if(r.status >= 400 && r.status < 500){
         return r.json().catch(function(){ return {}; }).then(function(j){
           if(btn) btn.disabled=false;
@@ -413,6 +429,7 @@ if(pform){ pform.addEventListener('submit', function(e){
    Once per tab session each, via sessionStorage flags 'jrs-review-view' and
    'jrs-review-start', so reloads do not inflate the count. */
 function jrsReviewBeacon(evt, key){
+  if(researchClosed()) return;
   try{ if(sessionStorage.getItem(key)) return; }catch(e){}
   try{
     var src=''; try{ src=(new URLSearchParams(window.location.search).get('src')||'').slice(0,40); }catch(e){ src=''; }
