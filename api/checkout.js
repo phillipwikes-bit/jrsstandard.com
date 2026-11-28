@@ -55,6 +55,13 @@ function page(title, body, status) {
   });
 }
 
+// Checkout-specific crawler filter. Browser-like agent strings alone are not
+// proof of human intent; only recognizable automated clients are excluded here.
+function isCheckoutCrawler(req) {
+  const agent = String(req.headers.get('user-agent') || '');
+  return !agent.trim() || /bot\b|crawler|spider|slurp|headlesschrome|phantomjs|python-requests|curl\/|wget\/|httpclient|facebookexternalhit|preview|scanner/i.test(agent);
+}
+
 async function record(env, offerKey, state, req, srcTag) {
   const SERVICE = env.SUPABASE_SERVICE_ROLE_KEY || '';
   if (!SERVICE) return;
@@ -234,13 +241,13 @@ export default async function handler(req) {
   // A prefetch is not a person deciding to buy. Same guard the endorsement path
   // uses, for the same reason: a browser speculatively fetching this link must
   // not appear in the record as purchase intent.
-  const prefetch = isNotAClick(req);
+  const automated = isNotAClick(req) || isCheckoutCrawler(req);
 
   // RETIRED OFFER GUARD. A retired offer is not an unknown offer: someone
   // reaching this link followed a real reference, so it explains what changed
   // and routes them to the licensing conversation rather than a 404.
   if (offer && offer.retired) {
-    if (!prefetch) await record(env, key, 'retired', req, srcTag);
+    // A retired offer is not a checkout. Keep the redirect, not a sales event.
     return new Response(null, {
       status: 302,
       headers: {
@@ -253,7 +260,7 @@ export default async function handler(req) {
 
 
   if (isConfigured(offer)) {
-    if (!prefetch) await record(env, key, 'redirected', req, srcTag);
+    if (!automated) await record(env, key, 'redirected', req, srcTag);
     return new Response(null, {
       status: 302,
       headers: { 'Location': offer.checkout_url, 'Cache-Control': 'no-store' }
@@ -274,7 +281,7 @@ export default async function handler(req) {
   // The POST goes to /api/checkout itself, which writes source='checkout-fallback'
   // into pilot_contacts. Nothing about the record is asked for beyond type and
   // volume, and the page says plainly that no records are sent at this stage.
-  if (!prefetch) {
+  if (!automated) {
     await record(env, key, 'unconfigured', req, srcTag);
     // A pay-screen arrival with no payment link is the exact event that went
     // unnoticed thirteen times. It carries no contact detail by definition, so
