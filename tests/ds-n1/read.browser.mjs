@@ -62,6 +62,30 @@ try {
       assert.ok(all.reasoning_checks.lenses.length > 0);
     });
 
+    // 2026-11-28 (QA audit, defect also found by a parallel review): after a run,
+    // changing any input or a failed run left the old result and its download
+    // links on screen as if they belonged to the new input.
+    await check(`${label}: an old result never stays on screen after the input changes or a run fails`, async () => {
+      const shown = () => page.evaluate(() => document.querySelectorAll('#download, #download-results').length + (/\n(READY FOR HUMAN FINALIZATION|HOLD|REVIEW REQUIRED)\n/.test(document.getElementById('out').innerText + '\n') ? 1 : 0));
+      const acts = [
+        ['untick and run', async () => { await page.uncheck('#fictional'); await page.click('#run'); }],
+        ['edit record text', async () => { await page.fill('#rec-text', 'On 1 June 2026 the Director approved access.'); }],
+        ['clear record and run', async () => { await page.fill('#rec-text', ''); await page.click('#run'); }],
+        ['change record type', async () => { await page.selectOption('#rec-class', 'ai_action_authorization'); }],
+        ['add a document', async () => { await page.click('#add-doc'); }],
+        ['remove a document', async () => { await page.click('[data-doc] button'); }],
+        ['edit a document', async () => { await page.fill('#doc-text-1', 'Changed.'); }],
+        ['failed file import', async () => { await page.setInputFiles('#rec-file', { name: 'x.docx', mimeType: 'application/octet-stream', buffer: Buffer.from('not a docx') }); await page.waitForFunction(() => /Not a Word/.test(document.getElementById('msg').textContent)); }],
+      ];
+      for (const [name, act] of acts) {
+        await page.click('#example'); await page.click('#run'); await page.waitForSelector('#download-results');
+        await act();
+        assert.equal(await shown(), 0, `old result still shown after: ${name}`);
+      }
+      await page.click('#example'); await page.click('#run'); await page.waitForSelector('#download-results');
+      assert.ok(await shown() > 0, 'a fresh run shows its result');
+    });
+
     // 2026-11-28 (QA audit): the download links used the browser's default blue
     // on the dark surface (contrast 1.99, WCAG AA needs 4.5).
     await check(`${label}: download links are readable (contrast at least 4.5:1)`, async () => {
