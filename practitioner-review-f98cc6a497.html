@@ -154,7 +154,7 @@ button.tap{font-weight:600}
 </head>
 <body>
 <div class="topbar"><span>Decision Spellcheck</span></div>
-<section id="study-closed-notice" hidden style="max-width:680px;margin:32px auto;padding:16px" role="status"><h1>This practitioner study has closed.</h1><p>Thank you for your interest. We are no longer accepting research responses. If you requested the free prototype, your request will be handled separately.</p><p>For a separate pilot or licensing inquiry, email <a href="mailto:info@jrsstandard.com" style="color:var(--accent)">info@jrsstandard.com</a>.</p></section>
+<section id="study-closed-notice" hidden style="max-width:680px;margin:32px auto;padding:16px" role="status"><h1>This practitioner study has closed.</h1><p>Thank you for your interest. We are no longer accepting research responses. If you requested the free prototype, your request will be handled separately.</p><p>If you would like a free copy of the Decision Spellcheck prototype, please email <a href="mailto:phillipwikes@gmail.com?subject=Decision%20Spellcheck%20prototype%20request" style="color:var(--accent)">phillipwikes@gmail.com</a>.</p></section>
 <main>
 <div class="eyebrow">3 quick questions &middot; under 5 minutes &middot; free copy of the prototype</div>
 <h1>Would you rely on this record?</h1>
@@ -254,8 +254,10 @@ function showStudyClosed(){
   var main = document.querySelector('main'), done = document.getElementById('thanks'), notice = document.getElementById('study-closed-notice'), jump = document.getElementById('jump');
   if (notice) notice.hidden = false;
   if (jump) { jump.hidden = true; jump.style.display = 'none'; }
-  // A visitor who already completed a review can still submit a separate pilot inquiry.
-  if (main && !(done && !done.hidden)) { main.hidden = true; main.style.display = 'none'; }
+  // After closure, all visitors see only the prototype request notice.
+  if (main) { main.hidden = true; main.style.display = 'none'; }
+  var footer = document.querySelector('footer');
+  if (footer) { footer.hidden = true; footer.style.display = 'none'; }
 }
 function researchClosed(){ if(studyClosed || Date.now() >= STUDY_CLOSE_AT){ showStudyClosed(); return true; } return false; }
 setInterval(researchClosed,1000);
