@@ -58,6 +58,15 @@ Started 25 November 2026; second round 25 to 26 November with a sealed hold-out 
 | Phone tests used one screen size (iPhone 13) | Added a small Android (Moto G4, 360 px), a narrow Android (Galaxy S9+, 320 px), an iPhone SE (320 px) and a tablet (iPad Mini) to every page test | Found on 320 px screens: the reading page laid out 434 px wide so the document boxes covered the Run button (13 of 48 checks failed); the starter page the same (2 of 18); a long finding code overflowed its panel on the review screen (3 of 84). Fixed: the single column may shrink to the screen; long codes wrap. Now 60/60, 48/48, 3/3, 18/18, 84/84 | Emulated in Chromium only |
 | iPhones run Safari's engine (WebKit); every test here runs Chromium | Not possible in this environment (only Chromium is installed) | | A person opening the pages on a real iPhone and a real Android phone, about 15 minutes |
 
+## QA audit (28 November)
+
+| Blind spot | What was done | Measured | Left |
+|---|---|---|---|
+| Short non-English record and documents (under 40 words each) checked as English | Judged together when none can be judged alone | Short Spanish case reported; short and terse English not; benchmark answers byte-identical | English only |
+| Download links unreadable on the dark page (contrast 1.99) | Accent colour, underlined | Contrast test on six screens; axe-core 0 violations after a run | |
+| Evaluation copy relied on its code alone for "nothing is sent" | Content security policy blocks outside connections | Fetch blocked; imports and downloads still work | |
+| Wrong advisory notes on supported records ("no limit stated" beside "six-month trial") | Not changed (advisory only) | Seen on the pilot cases | Open; see `QA_AUDIT_2026-11-28.md` |
+
 ## Measured openly, not solved
 
 | Blind spot | Measure | Result |

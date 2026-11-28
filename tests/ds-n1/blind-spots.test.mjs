@@ -179,3 +179,18 @@ test('a speaker replaced by "an individual" is dropped even when the role is men
   const src = 'The Agency noted that reprisal only applied to claim 2 as the Agency’s records showed no prior activity before that date.';
   assert.ok(codes(run('An individual noted that reprisal only applied to claim 2 as the Agency’s records showed no prior activity before that date.', src)).includes('SPEAKER_OMITTED'));
 });
+
+// 2026-11-28 (QA audit of the starter edition): a short record and a short
+// document in Spanish, each under 40 words, were checked as English without
+// any warning, because the language test needs 40 words per text. Short texts
+// are now judged together.
+test('a short record and document in another language are reported together', () => {
+  const rec = 'El 3 de marzo de 2026 el director aprobó el acceso del proveedor hasta el 3 de junio de 2026. La evaluación de riesgos no encontró problemas.';
+  const src = 'Acta del 3 de marzo de 2026: el director aprobó el acceso por tres meses.';
+  assert.ok(codes(run(rec, src)).includes('LANGUAGE_NOT_SUPPORTED'));
+  const enRec = 'On 4 May 2026 the Unit Lead approved ExtractAI for screening. A second reviewer checks a sample. Approval ends 4 November 2026.';
+  const enSrc = 'Unit Lead email, 4 May 2026: approved ExtractAI for screening-stage extraction only.';
+  assert.ok(!codes(run(enRec, enSrc)).includes('LANGUAGE_NOT_SUPPORTED'), 'short English is not reported');
+  const terse = 'S1 denied request; Agency issued FAD; LWOP granted six weeks.';
+  assert.ok(!codes(run(terse, 'Agency FAD 2019: S1 denied request. LWOP granted for six weeks.')).includes('LANGUAGE_NOT_SUPPORTED'), 'terse English notes are not reported');
+});

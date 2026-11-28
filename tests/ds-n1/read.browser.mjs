@@ -62,6 +62,17 @@ try {
       assert.ok(all.reasoning_checks.lenses.length > 0);
     });
 
+    // 2026-11-28 (QA audit): the download links used the browser's default blue
+    // on the dark surface (contrast 1.99, WCAG AA needs 4.5).
+    await check(`${label}: download links are readable (contrast at least 4.5:1)`, async () => {
+      const ratio = await page.evaluate(() => {
+        const lum = (c) => { const v = c.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+        const bgOf = (el) => { for (let e = el; e; e = e.parentElement) { const b = getComputedStyle(e).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(b)) return b; } return 'rgb(255,255,255)'; };
+        return ['download', 'download-results'].map((id) => { const el = document.getElementById(id); const a = lum(getComputedStyle(el).color), b = lum(bgOf(el)); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); });
+      });
+      for (const r of ratio) assert.ok(r >= 4.5, `contrast ${r.toFixed(2)}`);
+    });
+
     await check(`${label}: a Word file fills the record text exactly; a PDF is read; a PDF with no text is refused`, async () => {
       await page.fill('#rec-text', '');
       await page.setInputFiles('#rec-file', fileURLToPath(new URL('./fixtures-docx/harbourline-record.libreoffice.docx', import.meta.url)));

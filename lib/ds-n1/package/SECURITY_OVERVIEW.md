@@ -25,8 +25,8 @@ There are no network calls and no AI model calls anywhere in the engine or the e
 
 ## 3. Integrity and audit
 
-- **Review event log** (`session.mjs`): every reviewer action is appended to a hash chain over canonical JSON; `verifyChain` detects any edit, deletion or reordering.
-- **Enterprise audit log** (`enterprise/workspace.mjs`): every administrative and review event is hash-chained and signed with Ed25519; verification checks signatures, the chain and the ordering.
+- **Review event log** (`session.mjs`): every reviewer action is appended to a hash chain over canonical JSON; `verifyChain` detects an edited, reordered or removed entry anywhere before the last one. Entries removed from the end cannot be detected from the log alone; that needs the last hash kept somewhere else (corrected 28 November 2026 after a QA review).
+- **Enterprise audit log** (`enterprise/workspace.mjs`): every administrative and review event is hash-chained and signed with Ed25519; verification checks signatures, the chain and the ordering, and full verification requires an unbroken sequence from the first entry. A log cut short at the end is refused only when the last entry (`auditHead()`) was kept outside the system and is supplied on restore.
 - **Export check** (`verify.mjs`): an exported evidence pack can be re-verified independently of the tool that made it.
 - **Reproducibility** (`tests/ds-n1/REPRO_BASELINE.json`): the same input yields byte-identical reports; the baseline is re-checked by tests.
 

@@ -4,6 +4,7 @@
 // network request. Chromium emulation only.
 // Usage: node tests/ds-n1/starter.browser.mjs
 import assert from 'node:assert/strict';
+import { simplePdf } from './fixtures-pdf/make-pdf.mjs';
 import { createRequire } from 'node:module';
 import { writeFileSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -40,6 +41,26 @@ try {
     await check(`${label}: opens a Word file offline`, async () => {
       await page.setInputFiles('#rec-file', fileURLToPath(new URL('./fixtures-docx/harbourline-record.libreoffice.docx', import.meta.url)));
       await page.waitForFunction((t) => document.querySelector('#rec-text').value === t, expected.record.text);
+    });
+    await check(`${label}: reads a PDF offline under the security policy, and both downloads work`, async () => {
+      await page.setInputFiles('#doc-file-1', { name: 'note.pdf', mimeType: 'application/pdf', buffer: simplePdf() });
+      await page.waitForFunction(() => document.querySelector('#doc-text-1').value.startsWith('Harbourline approved'));
+      await page.click('#example'); await page.click('#run');
+      await page.waitForSelector('#download-results');
+      for (const id of ['#download', '#download-results']) {
+        const [dl] = await Promise.all([page.waitForEvent('download'), page.click(id)]);
+        JSON.parse(readFileSync(await dl.path(), 'utf8'));
+      }
+    });
+    // 2026-11-28 (QA audit): the browser itself refuses outside connections, so
+    // "nothing is sent anywhere" does not rest only on the code having none.
+    await check(`${label}: a content security policy blocks any outside connection`, async () => {
+      const csp = await page.evaluate(() => (document.querySelector('meta[http-equiv="Content-Security-Policy"]') || {}).content || '');
+      assert.match(csp, /connect-src 'none'/);
+      const before = external.length;
+      const blocked = await page.evaluate(async () => { try { await fetch('https://example.com/'); return false; } catch (e) { return true; } });
+      assert.ok(blocked, 'fetch was not blocked');
+      external.length = before;
     });
     await check(`${label}: no errors, no network requests, no sideways scroll`, async () => {
       assert.deepEqual(errors, []); assert.deepEqual(external, []);
