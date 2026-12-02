@@ -1,0 +1,95 @@
+#T Who Said the Agent Could Do That?
+#S Consumer Protection When AI Agents Act in Our Names: Minimum Record-Keeping for Authorization, Accountability and Disputes
+#B Phillip Wikes | Founder and Principal, Justification Review Standard (JRS) | Former Lead Civil Rights Officer, Maryland Commission on Civil Rights
+#B The Right to Know Why Initiative | Policy Discussion Draft | December 2026
+#R Please use this. You are welcome to quote, copy or adapt any part of this brief in your own comments, letters, trainings and materials, including publishing your own version under your own name. No need to ask. Just credit the source as: "Adapted from Phillip Wikes, Who Said the Agent Could Do That?, The Right to Know Why Initiative (2026), jrsstandard.com." (This covers the brief's text. The JRS review method and name stay with the author.)
+
+## The short version
+AI agents are starting to shop, switch plans, share our information and sign us up for things, all through our own accounts. When something goes wrong, the company will tell the consumer what happened. But a story is not proof. Unless the company kept the right records, nobody can check whether the agent did what the person actually asked.
+This brief proposes a simple floor: for any action that costs a person money, binds them to a contract or shares their personal information, the company should keep a record that lets an outside reviewer answer five questions. What did the person ask for? What were they allowed to approve? What did the agent do, and in what order? Why did it think it had permission? And what evidence backs that up?
+If a company cannot answer those questions, the consumer should not carry the burden of proving what happened.
+
+## The gap
+Consumer protection law has long asked one basic question in a dispute: did this person authorize this charge? Agents make that question harder. The agent logs in as the consumer. Every action looks like the consumer's own. But the agent is also making choices along the way about what the person meant.
+Logging in is not the same as saying yes. Someone who asks an agent to compare car insurance quotes has not agreed to buy a policy, cancel the old one or hand over a driving record to a new insurer.
+Today, many platforms can show that an action came from a verified account. Far fewer can show the instruction the person gave, the limits they set and the point where the agent went from looking to buying. Without that, a dispute comes down to the consumer's word against a company's explanation, and the company holds all the records. That is a power imbalance, and agents will make it worse unless the rules change.
+
+## Permission is not one switch
+A person who sets up an agent gives it a set of permissions, and those permissions can change. A good record keeps them separate:
+- permission to look at information;
+- permission to recommend something;
+- permission to act;
+- permission to share information with someone else;
+- permission to spend money or sign the person up for an obligation;
+- any later change or withdrawal of permission.
+When an agent moves up that ladder, from recommending to buying for example, the record should show that the person approved the step. This matters most when one agent works across several companies, because each of them may hold only part of the story.
+
+## Keep records without building a surveillance file
+More records can mean more risk to privacy. The rule should be proportionate. Small, easily reversed actions need little. Payments, contracts and sharing of sensitive information need more. Records should be kept only as long as a dispute could reasonably arise, locked down, and opened only for the consumer, the company's dispute process and authorized reviewers. Record-keeping must not become an excuse to collect more about people than the job requires.
+
+## An example
+Maria asks her AI assistant to find a cheaper phone plan. The next week she finds she has been signed up for a new plan with a two-year contract, and her old service has been cancelled. She says she only asked it to look.
+The company replies that the change came from her verified account.
+That tells us the account was used. It does not tell us Maria agreed. To settle the dispute fairly, someone would need to see what she typed, what permissions the agent had, the order of what it did, any confirmation screen she was shown and whatever the company relies on to say she approved the switch. If those records do not exist, Maria has almost no way to challenge the charge. (Maria is a made-up example.)
+
+## What a consumer should get in a dispute
+When a person disputes an action an agent took, the company should be able to give a plain-language account of:
+1. what was done;
+2. who or what did it;
+3. what permission the company relied on;
+4. the evidence for that permission;
+5. anything the records cannot show;
+6. how the person can get an independent review and a correction.
+The answer should separate what the records prove from what the company is assuming. Where permission cannot be shown, the company should say so plainly rather than offer a confident story to fill the gap. Regulators may want to treat a repeated failure to produce these records as a warning sign in its own right. Otherwise, poor record-keeping becomes a loophole: the less a company keeps, the harder it is to hold it to account.
+
+## Using this brief
+This brief is built to be taken apart and reused. A few ways it can help:
+- In comments to regulators: the five questions and the permission ladder can be quoted as proposed minimum standards.
+- In coalition letters: the recommendations section can be adapted as asks.
+- In trainings for nonprofits and community groups: the phone-plan example and the checklist below work as a short exercise.
+- In conversations with companies: the checklist below is a set of questions any company deploying agents should be able to answer.
+#CHECK Questions to ask any company that lets an agent act for its customers
+- Can you show what the customer actually asked the agent to do?
+- Do you record when an agent moves from recommending to acting, and how the customer approved it?
+- Can you tell, for each action, whether the customer, the agent or a third party took it?
+- If a customer disputes an action, what will you show them, and how fast?
+- What happens when your records cannot show the customer approved something?
+- How long do you keep these records, and who can see them?
+#ENDCHECK
+
+## What the record should show
+These five tests come from the Justification Review Standard, a method for checking whether a record of a consequential decision can stand up to outside review. Applied to agents, each becomes a plain question.
+#TABLE
+Test|The question a reviewer should be able to answer
+Can it be rebuilt?|Can someone outside the company work out what happened without taking the company's word for it?
+Is the basis there?|Are the person's original instruction, the permissions they gave and the key information the agent relied on all in the record?
+Is the order clear?|Are instructions, changes in permission, confirmations and actions recorded in the order they happened?
+Can you follow the steps?|Can a reviewer trace the path from what the person asked, to how the agent read it, to what the agent did?
+Is it enough?|Does the evidence match the stakes? A large purchase or a new contract needs more than a saved search.
+#ENDTABLE
+None of this requires companies to hand over their models, their code or trade secrets. It asks only for the evidence needed to judge whether an action was authorized.
+
+## Recommendations
+Regulators, legislators and consumer groups working on agent rules should consider these principles:
+- Clear lines of permission. Rules should separate permission to look, to recommend and to act, and require fresh approval before an agent spends money or commits a person to a contract.
+- Clear attribution. Records should show whether the person, the agent or a third party took each action.
+- Reviewable records. Consequential agent actions should leave a record that an outside reviewer can check, scaled to the stakes.
+- Honest explanations. Explanations to consumers should mark what is proven, what is assumed and what is unknown.
+- A real way to contest. Consumers need a working path to dispute an action and get it reversed.
+- Hold the evidence. When a dispute starts, the relevant records should be preserved, within privacy and retention limits.
+These principles are a minimum. They can sit alongside existing consumer, financial, privacy and AI rules, and they do not require any particular technology. They also leave room for stronger protections where the stakes call for them.
+
+## Where this comes from, and its limits
+The Justification Review Standard grew out of years reviewing civil rights case files, where the same problem kept appearing: a firm conclusion with no clear trail back to the facts. A study testing whether professional reviewers could use JRS to separate AI-drafted decision records that showed their basis from those that did not has been accepted for publication in SocioEconomic Challenges (Vol. 10, Issue 4, 2026; Wikes and Hossain). That study used constructed records, not real cases.
+Applying JRS to AI agents acting for consumers is a new step. It has not yet been tested on agent records, and this brief does not claim that it has. Nothing here sets out a legal duty, speaks for any regulator or suggests that records alone can decide whether an action was lawful. The ideas would benefit from testing with consumer advocates, regulators, companies and independent researchers.
+
+## The bottom line
+As agents take on more of what people used to do for themselves, consumer protection has to cover two things: what agents are allowed to do, and what can be proven after they have done it. A person should never have to accept an explanation that the company itself cannot back up.
+
+## More information
+- Justification Review Standard: https://www.jrsstandard.com
+- The Right to Know Why Initiative: https://www.jrsstandard.com/right-to-know-why.html
+- Decision Reconstruction Risk: https://www.jrsstandard.com/decision-reconstruction-risk.html
+- Research and limitations: https://www.jrsstandard.com/research-summary.html
+- Contact: info@jrsstandard.com
+#F © 2026 Phillip Wikes · JRS™. Policy discussion draft. Free to quote and adapt with credit. An editable Word version is available on request: info@jrsstandard.com

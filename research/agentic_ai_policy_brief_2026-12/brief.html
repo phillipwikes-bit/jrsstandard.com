@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Who Said the Agent Could Do That?</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+@page { size: Letter; margin: 0; }
+:root{ --ink:#16202c; --body:#2b3440; --muted:#5d6672; --gold:#9a7431; --gold-soft:#f5efe3; --gold-line:#d9c49a; --navy:#1f3550; --navy-soft:#eaf0f6; --red:#9b2c2c; --red-soft:#fbecec; --green:#2f6b4a; --green-soft:#e9f4ee; --rule:#e3e0d9; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:'Inter',sans-serif;color:var(--body);font-size:10pt;line-height:1.5}
+.page{width:8.5in;height:11in;padding:0.7in 0.75in 0.6in;position:relative;page-break-after:always;overflow:hidden}
+.page:last-child{page-break-after:auto}
+.foot{position:absolute;left:0.75in;right:0.75in;bottom:0.35in;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--muted);border-top:1px solid var(--rule);padding-top:6px}
+h1{font-family:'Source Serif 4',serif;font-weight:700;color:var(--ink);font-size:30pt;line-height:1.08;margin:0 0 8px;letter-spacing:-0.3px}
+h2{font-family:'Source Serif 4',serif;font-weight:700;color:var(--ink);font-size:15pt;margin:18px 0 6px}
+h3{font-size:8pt;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);margin:0 0 6px;font-weight:700}
+p{margin:0 0 8px}
+.kicker{font-size:8pt;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+.sub{font-family:'Source Serif 4',serif;font-size:13pt;color:var(--navy);margin:0 0 14px;line-height:1.35}
+.byline{font-size:8.5pt;color:var(--muted);border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:7px 0;margin-bottom:16px;display:flex;justify-content:space-between}
+.byline b{color:var(--ink)}
+.hook{font-family:'Source Serif 4',serif;font-size:14pt;line-height:1.4;color:var(--ink);border-left:4px solid var(--gold);padding:2px 0 2px 14px;margin:0 0 16px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:6px;padding:12px 14px}
+.box.navy{background:var(--navy-soft);border-color:#c7d4e3}
+.qlist{list-style:none;padding:0;margin:0;counter-reset:q}
+.qlist li{counter-increment:q;position:relative;padding:5px 0 5px 30px;border-bottom:1px dotted var(--gold-line);font-weight:500;color:var(--ink)}
+.qlist li:last-child{border-bottom:0}
+.qlist li::before{content:counter(q);position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#fff;font-size:8.5pt;font-weight:700;text-align:center;line-height:20px}
+.asks{list-style:none;padding:0;margin:0}
+.asks li{padding:5px 0 5px 18px;position:relative;border-bottom:1px dotted #c7d4e3}
+.asks li:last-child{border-bottom:0}
+.asks li::before{content:"";position:absolute;left:2px;top:11px;width:8px;height:8px;background:var(--navy);transform:rotate(45deg)}
+.asks b{color:var(--ink)}
+.pull{font-family:'Source Serif 4',serif;font-size:12.5pt;color:var(--navy);text-align:center;padding:12px 24px;margin:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+figure{margin:10px 0 6px}
+figcaption{font-size:8pt;color:var(--muted);margin-top:4px}
+table.tests{width:100%;border-collapse:collapse;font-size:9.3pt;margin:6px 0 8px}
+table.tests th{background:var(--ink);color:#fff;text-align:left;padding:7px 10px;font-size:8pt;letter-spacing:0.8px;text-transform:uppercase}
+table.tests td{padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.tests td:first-child{font-weight:700;color:var(--ink);width:30%}
+table.tests tr:nth-child(even) td{background:#faf8f4}
+ol.dispute{margin:4px 0 8px;padding-left:20px}
+ol.dispute li{margin-bottom:2px}
+.recs{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:6px 0 8px}
+.rec{border-top:3px solid var(--gold);background:#fbfaf7;padding:8px 10px;font-size:9.2pt}
+.rec b{display:block;color:var(--ink);font-size:9.6pt;margin-bottom:2px}
+.check{border:2px dashed var(--gold);border-radius:8px;padding:14px 18px;background:#fff}
+.check li{list-style:none;padding:7px 0 7px 30px;position:relative;border-bottom:1px solid var(--rule);font-size:10pt;color:var(--ink)}
+.check li:last-child{border-bottom:0}
+.check li::before{content:"";position:absolute;left:0;top:8px;width:15px;height:15px;border:1.6px solid var(--navy);border-radius:3px}
+.check ul{margin:6px 0 0;padding:0}
+.uses{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.use{font-size:9.2pt;padding-left:10px;border-left:3px solid var(--navy)}
+.use b{color:var(--ink)}
+.reuse{background:var(--ink);color:#e9e6df;border-radius:6px;padding:12px 16px;font-size:9pt}
+.reuse b{color:#fff}
+.reuse .cite{display:block;margin-top:6px;padding:6px 9px;background:rgba(255,255,255,0.08);border-radius:4px;font-size:8.6pt;color:#fff}
+.small{font-size:8.6pt;color:var(--muted)}
+.links{font-size:8.6pt;columns:2;column-gap:18px}
+.links div{break-inside:avoid;margin-bottom:3px}
+.links b{color:var(--ink)}
+svg text{font-family:'Inter',sans-serif}
+</style></head><body>
+
+<!-- PAGE 1 -->
+<section class="page">
+  <div class="kicker">Policy Brief · The Right to Know Why Initiative</div>
+  <h1>Who Said the Agent<br>Could Do That?</h1>
+  <p class="sub">Consumer protection when AI agents act in our names: minimum record-keeping for authorization, accountability and disputes</p>
+  <div class="byline"><span><b>Phillip Wikes</b> · Founder and Principal, Justification Review Standard (JRS) · Former Lead Civil Rights Officer, Maryland Commission on Civil Rights</span><span>December 2026</span></div>
+
+  <p class="hook">AI agents are starting to shop, switch plans, share our information and sign us up for things, all through our own accounts. When something goes wrong, the company will explain what happened. But a story is not proof.</p>
+
+  <p>Unless the company kept the right records, nobody can check whether the agent did what the person actually asked. Today, many platforms can show that an action came from a verified account. Far fewer can show the instruction the person gave, the limits they set and the point where the agent went from looking to buying. A dispute then comes down to the consumer's word against the company's explanation, and the company holds all the records.</p>
+
+  <div class="cols" style="margin-top:14px">
+    <div class="box">
+      <h3>The floor we propose</h3>
+      <p style="font-size:9.3pt;margin-bottom:6px">For any action that costs a person money, binds them to a contract or shares their personal information, the record should let an outside reviewer answer:</p>
+      <ol class="qlist">
+        <li>What did the person ask for?</li>
+        <li>What were they allowed to approve?</li>
+        <li>What did the agent do, and in what order?</li>
+        <li>Why did it think it had permission?</li>
+        <li>What evidence backs that up?</li>
+      </ol>
+    </div>
+    <div class="box navy">
+      <h3>What policymakers can do</h3>
+      <ul class="asks">
+        <li><b>Draw clear lines of permission.</b> Separate looking, recommending and acting. Require fresh approval before an agent spends money or signs a contract.</li>
+        <li><b>Require reviewable records</b> for consequential agent actions, scaled to the stakes.</li>
+        <li><b>Give consumers a real way to contest</b> an action and get it reversed.</li>
+        <li><b>Shift the burden.</b> If a company cannot show the person approved an action, the consumer should not have to prove they did not.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pull">Logging in is not the same as saying yes.</div>
+
+  <div class="foot"><span>Who Said the Agent Could Do That? · Policy discussion draft</span><span>1</span></div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <h2 style="margin-top:0">The gap</h2>
+  <p>Consumer protection law has long asked one basic question in a dispute: did this person authorize this charge? Agents make that question harder. The agent logs in as the consumer, so every action looks like the consumer's own. But the agent is also making choices along the way about what the person meant.</p>
+  <p>Someone who asks an agent to compare car insurance quotes has not agreed to buy a policy, cancel the old one or hand over a driving record to a new insurer. That is a power imbalance, and agents will make it worse unless the rules change.</p>
+
+  <h2>Permission is not one switch</h2>
+  <p>A person who sets up an agent gives it a set of permissions, and those permissions can change. A good record keeps each level separate, and shows the person's approval every time the agent climbs a step.</p>
+
+  <figure>
+  <svg viewBox="0 0 700 330" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The permission ladder">
+    <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9a7431"/></marker></defs>
+    <!-- steps -->
+    <g>
+      <rect x="20"  y="250" width="128" height="58" rx="5" fill="#eaf0f6" stroke="#c7d4e3"/>
+      <rect x="152" y="200" width="128" height="108" rx="5" fill="#eaf0f6" stroke="#c7d4e3"/>
+      <rect x="284" y="150" width="128" height="158" rx="5" fill="#f5efe3" stroke="#d9c49a"/>
+      <rect x="416" y="100" width="128" height="208" rx="5" fill="#f5efe3" stroke="#d9c49a"/>
+      <rect x="548" y="50"  width="132" height="258" rx="5" fill="#fbecec" stroke="#e5bcbc"/>
+    </g>
+    <g font-size="15" font-weight="700" fill="#16202c" text-anchor="middle">
+      <text x="84"  y="274">1  Look</text>
+      <text x="216" y="224">2  Recommend</text>
+      <text x="348" y="174">3  Act</text>
+      <text x="480" y="124">4  Share</text>
+      <text x="614" y="74">5  Spend or sign</text>
+    </g>
+    <g font-size="10.5" fill="#2b3440" text-anchor="middle">
+      <text x="84"  y="292">read accounts,</text><text x="84" y="304">compare options</text>
+      <text x="216" y="242">suggest a plan,</text><text x="216" y="254">product or change</text>
+      <text x="348" y="192">change settings,</text><text x="348" y="204">cancel, enroll</text>
+      <text x="480" y="142">send personal data</text><text x="480" y="154">to another company</text>
+      <text x="614" y="92">pay, borrow, accept</text><text x="614" y="104">a contract</text>
+    </g>
+    <!-- approval tags -->
+    <g font-size="10" font-weight="700" text-anchor="middle">
+      <rect x="290" y="226" width="116" height="22" rx="11" fill="#9a7431"/><text x="348" y="241" fill="#fff" font-size="9.5">APPROVAL RECORDED</text>
+      <rect x="422" y="176" width="116" height="22" rx="11" fill="#9a7431"/><text x="480" y="191" fill="#fff" font-size="9.5">APPROVAL RECORDED</text>
+      <rect x="556" y="126" width="116" height="22" rx="11" fill="#9b2c2c"/><text x="614" y="141" fill="#fff">FRESH APPROVAL</text>
+    </g>
+    <!-- divider -->
+    <line x1="282" y1="20" x2="282" y2="318" stroke="#9a7431" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="150" y="40" font-size="11" fill="#5d6672" text-anchor="middle" font-weight="600">AGENT ADVISES</text>
+    <text x="150" y="55" font-size="10" fill="#5d6672" text-anchor="middle">lower risk, easy to undo</text>
+    <text x="420" y="40" font-size="11" fill="#9a7431" text-anchor="middle" font-weight="700">AGENT ACTS FOR YOU</text>
+    <text x="420" y="55" font-size="10" fill="#9a7431" text-anchor="middle">the record must show you said yes</text>
+  </svg>
+  <figcaption><b>The permission ladder.</b> Each step up needs its own approval in the record. Agents that work across several companies make this more important, because each company may hold only part of the story.</figcaption>
+  </figure>
+
+  <div class="pull" style="margin-top:12px">None of this requires companies to hand over their models, code or trade secrets. It asks only for the evidence needed to judge whether an action was authorized.</div>
+
+  <h2>Keep records without building a surveillance file</h2>
+  <p>More records can mean more risk to privacy, so the rule should be proportionate. Small, easily reversed actions need little. Payments, contracts and sharing of sensitive information need more. Records should be kept only as long as a dispute could reasonably arise, locked down, and opened only for the consumer, the company's dispute process and authorized reviewers. Record-keeping must not become an excuse to collect more about people than the job requires.</p>
+
+  <div class="foot"><span>Who Said the Agent Could Do That? · Policy discussion draft</span><span>2</span></div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page">
+  <h2 style="margin-top:0">An example: Maria's phone plan</h2>
+  <p>Maria asks her AI assistant to find a cheaper phone plan. The next week she finds she has been signed up for a new plan with a two-year contract, and her old service has been cancelled. She says she only asked it to look. The company replies that the change came from her verified account. <span class="small">(Maria is a made-up example.)</span></p>
+
+  <figure>
+  <svg viewBox="0 0 700 360" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline of Maria's dispute">
+    <line x1="70" y1="30" x2="70" y2="340" stroke="#d9c49a" stroke-width="3"/>
+    <!-- events -->
+    <g font-size="12">
+      <circle cx="70" cy="45" r="11" fill="#2f6b4a"/><text x="70" y="49" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">1</text>
+      <text x="96" y="42" font-weight="700" fill="#16202c">Maria: "Find me a cheaper phone plan."</text>
+      <text x="96" y="58" fill="#5d6672" font-size="10.5">Permission given: look and recommend.</text>
+
+      <circle cx="70" cy="110" r="11" fill="#2f6b4a"/><text x="70" y="114" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">2</text>
+      <text x="96" y="107" font-weight="700" fill="#16202c">Agent compares plans from three carriers.</text>
+      <text x="96" y="123" fill="#5d6672" font-size="10.5">Within what she asked.</text>
+
+      <circle cx="70" cy="175" r="11" fill="#9b2c2c"/><text x="70" y="179" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">3</text>
+      <text x="96" y="172" font-weight="700" fill="#16202c">Agent enrolls her in a two-year contract.</text>
+      <text x="96" y="188" fill="#9b2c2c" font-size="10.5" font-weight="600">Step 5 on the ladder. Where is her approval?</text>
+
+      <circle cx="70" cy="240" r="11" fill="#9b2c2c"/><text x="70" y="244" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">4</text>
+      <text x="96" y="237" font-weight="700" fill="#16202c">Agent cancels her old service.</text>
+      <text x="96" y="253" fill="#9b2c2c" font-size="10.5" font-weight="600">Step 3 on the ladder. Where is her approval?</text>
+
+      <circle cx="70" cy="305" r="11" fill="#1f3550"/><text x="70" y="309" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">5</text>
+      <text x="96" y="302" font-weight="700" fill="#16202c">Company: "It came from her verified account."</text>
+      <text x="96" y="318" fill="#5d6672" font-size="10.5">That proves the account was used. It does not prove Maria agreed.</text>
+    </g>
+    <!-- record panel -->
+    <rect x="468" y="20" width="222" height="330" rx="8" fill="#f5efe3" stroke="#d9c49a"/>
+    <text x="579" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#9a7431" letter-spacing="1">TO SETTLE IT FAIRLY,</text>
+    <text x="579" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#9a7431" letter-spacing="1">A REVIEWER NEEDS</text>
+    <g font-size="11.5" fill="#16202c">
+      <text x="486" y="100">☐  What Maria typed</text>
+      <text x="486" y="138">☐  The permissions in force</text>
+      <text x="486" y="176">☐  The order of each action</text>
+      <text x="486" y="214">☐  Any confirmation screen</text>
+      <text x="504" y="230">she was shown</text>
+      <text x="486" y="268">☐  The evidence behind the</text>
+      <text x="504" y="284">company's claim she agreed</text>
+    </g>
+    <text x="579" y="326" text-anchor="middle" font-size="10" fill="#9b2c2c" font-weight="600">Without these, Maria has almost</text>
+    <text x="579" y="340" text-anchor="middle" font-size="10" fill="#9b2c2c" font-weight="600">no way to challenge the charge.</text>
+  </svg>
+  </figure>
+
+  <h2>What a consumer should get in a dispute</h2>
+  <p>When a person disputes an action an agent took, the company should be able to give a plain-language account of:</p>
+  <div class="cols" style="gap:10px">
+    <ol class="dispute">
+      <li>what was done;</li>
+      <li>who or what did it;</li>
+      <li>what permission the company relied on;</li>
+    </ol>
+    <ol class="dispute" start="4">
+      <li>the evidence for that permission;</li>
+      <li>anything the records cannot show;</li>
+      <li>how to get an independent review and a correction.</li>
+    </ol>
+  </div>
+  <p>The answer should separate what the records prove from what the company is assuming. Where permission cannot be shown, the company should say so plainly rather than offer a confident story to fill the gap. Otherwise, poor record-keeping becomes a loophole: the less a company keeps, the harder it is to hold it to account. Regulators may want to treat a repeated failure to produce these records as a warning sign in its own right.</p>
+
+  <h2>Using this brief</h2>
+  <div class="uses">
+    <div class="use"><b>Comments to regulators.</b> Quote the five questions and the permission ladder as proposed minimum standards.</div>
+    <div class="use"><b>Coalition letters.</b> Adapt the recommendations as asks.</div>
+    <div class="use"><b>Trainings.</b> Maria's phone plan and the checklist work as a short exercise for nonprofits and community groups.</div>
+    <div class="use"><b>Meetings with companies.</b> The checklist is a set of questions any company deploying agents should be able to answer.</div>
+  </div>
+
+  <div class="foot"><span>Who Said the Agent Could Do That? · Policy discussion draft</span><span>3</span></div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page">
+  <h2 style="margin-top:0">What the record should show</h2>
+  <p>These five tests come from the Justification Review Standard, a method for checking whether the record of a consequential decision can stand up to outside review. Applied to agents, each becomes a plain question.</p>
+  <table class="tests">
+    <tr><th>Test</th><th>The question a reviewer should be able to answer</th></tr>
+    <tr><td>Can it be rebuilt?</td><td>Can someone outside the company work out what happened without taking the company's word for it?</td></tr>
+    <tr><td>Is the basis there?</td><td>Are the person's instruction, the permissions they gave and the key information the agent relied on all in the record?</td></tr>
+    <tr><td>Is the order clear?</td><td>Are instructions, changes in permission, confirmations and actions recorded in the order they happened?</td></tr>
+    <tr><td>Can you follow the steps?</td><td>Can a reviewer trace the path from what the person asked, to how the agent read it, to what the agent did?</td></tr>
+    <tr><td>Is it enough?</td><td>Does the evidence match the stakes? A large purchase or a new contract needs more than a saved search.</td></tr>
+  </table>
+
+  <h2>Recommendations</h2>
+  <p>Regulators, legislators and consumer groups working on agent rules should consider these principles:</p>
+  <div class="recs">
+    <div class="rec"><b>Clear lines of permission</b>Separate permission to look, to recommend and to act. Require fresh approval before an agent spends money or commits a person to a contract.</div>
+    <div class="rec"><b>Clear attribution</b>Records should show whether the person, the agent or a third party took each action.</div>
+    <div class="rec"><b>Reviewable records</b>Consequential agent actions should leave a record an outside reviewer can check, scaled to the stakes.</div>
+    <div class="rec"><b>Honest explanations</b>Explanations to consumers should mark what is proven, what is assumed and what is unknown.</div>
+    <div class="rec"><b>A real way to contest</b>Consumers need a working path to dispute an action and get it reversed.</div>
+    <div class="rec"><b>Hold the evidence</b>When a dispute starts, the relevant records should be preserved, within privacy and retention limits.</div>
+  </div>
+  <p>These principles are a minimum. They can sit alongside existing consumer, financial, privacy and AI rules, they do not require any particular technology, and they leave room for stronger protections where the stakes call for them.</p>
+
+  <div class="foot"><span>Who Said the Agent Could Do That? · Policy discussion draft</span><span>4</span></div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page">
+  <div class="check">
+    <h3 style="font-size:9pt">Tear-off checklist</h3>
+    <div style="font-family:'Source Serif 4',serif;font-size:16pt;color:var(--ink);font-weight:700;line-height:1.2">Six questions to ask any company that lets an AI agent act for its customers</div>
+    <ul>
+      <li>Can you show what the customer actually asked the agent to do?</li>
+      <li>Do you record when an agent moves from recommending to acting, and how the customer approved it?</li>
+      <li>Can you tell, for each action, whether the customer, the agent or a third party took it?</li>
+      <li>If a customer disputes an action, what will you show them, and how fast?</li>
+      <li>What happens when your records cannot show the customer approved something?</li>
+      <li>How long do you keep these records, and who can see them?</li>
+    </ul>
+  </div>
+
+  <h2>Where this comes from, and its limits</h2>
+  <p>The Justification Review Standard grew out of years reviewing civil rights case files, where the same problem kept appearing: a firm conclusion with no clear trail back to the facts. A study testing whether professional reviewers could use JRS to separate AI-drafted decision records that showed their basis from those that did not has been accepted for publication in <i>SocioEconomic Challenges</i> (Vol. 10, Issue 4, 2026; Wikes and Hossain). That study used constructed records, not real cases.</p>
+  <p>Applying JRS to AI agents acting for consumers is a new step. It has not yet been tested on agent records, and this brief does not claim that it has. Nothing here sets out a legal duty, speaks for any regulator or suggests that records alone can decide whether an action was lawful. The ideas would benefit from testing with consumer advocates, regulators, companies and independent researchers.</p>
+
+  <div class="reuse"><b>Please use this.</b> You are welcome to quote, copy or adapt any part of this brief in your own comments, letters, trainings and materials, including publishing your own version under your own name. No need to ask. Just credit the source as:
+    <span class="cite">Adapted from Phillip Wikes, <i>Who Said the Agent Could Do That?</i>, The Right to Know Why Initiative (2026), jrsstandard.com.</span>
+    <span style="display:block;margin-top:6px;font-size:8pt;opacity:0.8">This covers the brief's text. The JRS review method and name stay with the author.</span></div>
+
+  <h2 style="font-size:12pt;margin-top:14px">More information</h2>
+  <div class="links">
+    <div><b>Justification Review Standard</b><br>jrsstandard.com</div>
+    <div><b>The Right to Know Why Initiative</b><br>jrsstandard.com/right-to-know-why.html</div>
+    <div><b>Decision Reconstruction Risk</b><br>jrsstandard.com/decision-reconstruction-risk.html</div>
+    <div><b>Research and limitations</b><br>jrsstandard.com/research-summary.html</div>
+    <div><b>Contact</b><br>info@jrsstandard.com</div>
+  </div>
+
+  <div class="foot"><span>© 2026 Phillip Wikes · JRS™ · Policy discussion draft</span><span>5</span></div>
+</section>
+</body></html>
