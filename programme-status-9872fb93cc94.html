@@ -695,7 +695,7 @@ th{font-size:10px;letter-spacing:.055em}
       </div>
       <h3>Financial reconciliation (USD)</h3>
       <div class="tablewrap"><table>
-        <caption>Separate revenue populations, net provider fees and reversals recognized in the reporting month. No owner or sandbox tests included.</caption>
+        <caption>Separate revenue populations, net provider fees and reversals recognized in the reporting month. Stripe test-mode payments are never included; make any test payment in test mode, not live mode, or it will count.</caption>
         <thead><tr><th scope="col">Measure</th><th scope="col">Financial support</th><th scope="col">Software and licensing</th><th scope="col">Funded research</th></tr></thead>
         <tbody>
           <tr><th scope="row">Gross receipts</th><td data-jrs-fin="support.gross_cents" data-format="money">Unavailable</td><td data-jrs-fin="software.gross_cents" data-format="money">Unavailable</td><td data-jrs-fin="funded_research.gross_cents" data-format="money">Unavailable</td></tr>
@@ -720,26 +720,28 @@ th{font-size:10px;letter-spacing:.055em}
         <tr><th scope="row">After-cost receipts per work hour</th><td data-jrs-fin="support_after_cost_per_hour_cents" data-format="money">Unavailable</td></tr>
       </tbody></table></div>
       <p class="note">Net receipts deduct net fees, refunds and net dispute adjustments. Recovered fees or disputes can be negative adjustments. Ratios require a verified matched population and nonzero denominator. Page views are not unique people. Unknown attribution is not assigned to outreach. Direct costs and all support-related working time must come from reconciled records. Figures are not after-tax income.</p>
-      <p id="jrs-fin-sources" class="note">No reconciled source loaded. Automatic Stripe ingestion is not connected.</p>
+      <p id="jrs-fin-sources" class="note">No source loaded yet.</p>
     </section>
   </details>
 <script>
 (function(){
  'use strict';
  var group=document.getElementById('grp-financial'),status=document.getElementById('jrs-fin-status'),select=document.getElementById('jrs-fin-month'),button=document.getElementById('jrs-fin-refresh'),sources=document.getElementById('jrs-fin-sources');
- var cells=group.querySelectorAll('[data-jrs-fin]'),reports=[],loading=false,attempted=false;
+ var cells=group.querySelectorAll('[data-jrs-fin]'),reports=[],loading=false,attempted=false,stripeNote='';
+ var STRIPE_NOTES={not_configured:'Automatic Stripe source not connected.',key_rejected:'Automatic Stripe source refused: the key must be a restricted live key (rk_live_). Support figures from Stripe are unavailable.',unavailable:'Automatic Stripe source could not be read just now. Its figures are unavailable, not zero.',ok:'Automatic Stripe source connected.'};
  var money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}),number=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
  function display(v,fmt){if(typeof v!=='number'||!Number.isFinite(v))return 'Unavailable';if(fmt==='money')return money.format(v/100);if(fmt==='percent')return number.format(v*100)+'%';if(fmt==='hours')return number.format(v/60);return number.format(v);}
  function render(r){cells.forEach(function(el){var v=r;el.dataset.jrsFin.split('.').forEach(function(k){v=v==null?null:v[k]});el.textContent=display(v,el.dataset.format);});
-  if(!r){sources.textContent='No reconciled source loaded. Automatic Stripe ingestion is not connected.';return;}
-  status.textContent='Reporting month '+r.month+' (UTC); source cutoff '+r.as_of+'. Owner-reconciled aggregate report; not a live Stripe feed.';
-  sources.textContent='Source references: support '+(r.support.source||'unavailable')+'; software '+(r.software.source||'unavailable')+'; funded research '+(r.funded_research.source||'unavailable')+'; activity '+(r.activity_source||'unavailable')+'; work and costs '+(r.work_source||'unavailable')+'.';
+  if(!r){sources.textContent=stripeNote||'No source loaded.';return;}
+  status.textContent='Reporting month '+r.month+' (UTC); source cutoff '+r.as_of+'. '+(r.support_source_kind==='stripe_automatic'?'Support figures read automatically from Stripe (live payments only); other columns come from the reconciled report where one exists.':'Owner-reconciled aggregate report.');
+  sources.textContent='Source references: support '+(r.support.source||'unavailable')+'; software '+(r.software.source||'unavailable')+'; funded research '+(r.funded_research.source||'unavailable')+'; activity '+(r.activity_source||'unavailable')+'; work and costs '+(r.work_source||'unavailable')+'.'+(stripeNote?' '+stripeNote:'');
  }
- function clear(message){reports=[];select.replaceChildren(new Option('Unavailable',''));select.disabled=true;render(null);status.textContent=message;}
+ function clear(message){reports=[];stripeNote='';select.replaceChildren(new Option('Unavailable',''));select.disabled=true;render(null);status.textContent=message;}
  async function load(){if(loading)return;loading=true;attempted=true;button.disabled=true;var previous=select.value;clear('Checking owner-reconciled financial source...');
   try{var response=await fetch('/api/owner-financial-performance',{credentials:'same-origin',cache:'no-store'});
    if(!response.ok){clear(response.status===503?'Financial source not configured. Unavailable is not zero.':'Financial source unavailable or access denied. No incomplete figures shown.');return;}
-   var d=await response.json();if(!d||d.ok!==true||d.source_scope!=='owner_reconciled_monthly_aggregates'||d.automated_stripe!==false||!Array.isArray(d.reports)||!d.reports.length)throw Error('invalid_source');
+   var d=await response.json();if(!d||d.ok!==true||(d.source_scope!=='owner_reconciled_monthly_aggregates'&&d.source_scope!=='stripe_automatic_monthly_aggregates')||typeof d.automated_stripe!=='boolean'||!Array.isArray(d.reports)||!d.reports.length)throw Error('invalid_source');
+   stripeNote=(d.stripe&&STRIPE_NOTES[d.stripe.status])||'';
    reports=d.reports;select.replaceChildren();reports.forEach(function(r){if(!r||typeof r.month!=='string'||!r.support||!r.software||!r.funded_research||!r.activity)throw Error('invalid_row');select.add(new Option(r.month,r.month));});
    select.disabled=false;select.value=reports.some(function(r){return r.month===previous})?previous:reports[0].month;render(reports.find(function(r){return r.month===select.value}));
   }catch{clear('Unable to verify financial source. Unavailable is not zero.');}finally{loading=false;button.disabled=false;}}
