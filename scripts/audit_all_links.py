@@ -37,11 +37,21 @@ import io
 import os
 import re
 import sys
+from urllib.parse import parse_qs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {".git", "node_modules", "research", "__pycache__", ".vercel",
              "templates", "scripts", "tests"}
 CANONICAL_EMAIL = "info@jrsstandard.com"
+# Narrow, recorded exception (CLAUDE.md 36.1; control-repository decision D14):
+# Decision Spellcheck is maintained separately from the JRS IP, and its
+# evaluation and licensing contact is the owner's own mailbox. That mailbox is
+# accepted ONLY on a Decision Spellcheck link: a mailto whose subject begins
+# "Decision Spellcheck", or any mailto on the Decision Spellcheck merchant
+# page. Anywhere else it is still a non-canonical contact and still fails.
+DS_EXCEPTION_EMAIL = "phillipwikes@gmail.com"
+DS_EXCEPTION_SUBJECT = "Decision Spellcheck"
+DS_EXCEPTION_PAGES = {"decision-spellcheck-merchant.html"}
 
 findings = []
 stats = {"pages": 0, "links": 0, "anchors": 0, "api_dl": 0, "onclick": 0,
@@ -140,6 +150,17 @@ def resolve_local(from_page, href):
     return cand
 
 
+def ds_exception(page, href, addr):
+    """True only for the recorded Decision Spellcheck contact exception."""
+    if addr.lower() != DS_EXCEPTION_EMAIL:
+        return False
+    if page in DS_EXCEPTION_PAGES:
+        return True
+    query = href.split("?", 1)[1] if "?" in href else ""
+    subject = parse_qs(query.replace("&amp;", "&")).get("subject", [""])[0]
+    return subject.startswith(DS_EXCEPTION_SUBJECT)
+
+
 def audit_page(path, cache):
     src = read(path)
     if not src:
@@ -167,7 +188,7 @@ def audit_page(path, cache):
             if is_runtime(addr):
                 stats["runtime"] += 1
                 continue
-            if addr and addr != CANONICAL_EMAIL:
+            if addr and addr != CANONICAL_EMAIL and not ds_exception(page, href, addr):
                 findings.append((page, ln, "non-canonical mailto", href))
             continue
 

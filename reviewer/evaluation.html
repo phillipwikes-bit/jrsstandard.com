@@ -138,7 +138,7 @@ button,.btn,.cta-primary,input[type=submit]{min-height:44px}
     <div class="privacy">
       <b>Your answers are stored with no name attached.</b> They are written as an anonymous row carrying only the answers, your sector, a coarse organization size and a two-letter country code. No name, no email, no employer and no free text goes into that row.
       <br><br>
-      If you ask for a LinkedIn recommendation at the end, your name and email are written as a <b style="color:var(--text)">separate</b> record that does not contain your answers. The two share nothing that links them. You are not trading candour for anything, and nothing you say here can be traced back to you.
+      If you ask for a LinkedIn recommendation at the end, your name and email are written as a <b style="color:var(--text)">separate</b> record that does not contain your answers. No shared submission identifier is intentionally stored in these two records. Timing and contextual details may still create a risk of reidentification.
       <br><br>
       Please answer for the organization as it is, not as policy says it should be. A guarded answer is worth less than no answer.
     </div>
@@ -177,7 +177,7 @@ button,.btn,.cta-primary,input[type=submit]{min-height:44px}
 
             <div class="consentnote">By checking this box, you consent to research follow-up and secure storage and transfer of your contact information if JRS assets are transferred to a successor project.</div>
 
-            <p class="why">Your contact details are stored as a <b style="color:var(--text)">separate record that does not contain your answers</b>. The two cannot be joined. The recommendation describes your contribution to this research and does not assert anything about your professional performance, which has not been observed.</p>
+            <p class="why">Your contact details are stored as a <b style="color:var(--text)">separate record that does not contain your answers</b>. The records are designed to remain separate, but absolute anonymity cannot be guaranteed. The recommendation describes your contribution to this research and does not assert anything about your professional performance, which has not been observed.</p>
           </div>
         </div>
       </section>
@@ -400,8 +400,17 @@ button,.btn,.cta-primary,input[type=submit]{min-height:44px}
         linkedin_url: (el('rec-li').value || '').trim()
       })
     })
-    .then(function(r){ if (!r.ok) throw 0; return r.json(); })
+    .then(function(r){ return r.json().then(function(d){
+      if (!r.ok && !(d && d.recorded === true && d.error === 'incentive_insert_failed')) throw 0;
+      return d;
+    }); })
     .then(function(d){
+      if (d && d.recorded === true && d.error === 'incentive_insert_failed') {
+        m.textContent = 'Your evaluation was recorded, but we could not confirm your recommendation request. Do not submit your evaluation again. Please contact info@jrsstandard.com about the request.';
+        go.disabled = true;
+        return;
+      }
+      if (!d || d.ok !== true || d.recorded !== true) throw 0;
       el('intro').classList.add('hidden');
       el('form').classList.add('hidden');
       el('done').classList.remove('hidden');
