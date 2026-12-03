@@ -153,24 +153,29 @@ button,.btn,.cta-primary,input[type=submit]{min-height:44px}
 
   var form=document.getElementById('joinform');
   var msg=document.getElementById('j-msg');
+  var submitting=false;
+  var submitButton=form.querySelector('button[type="submit"]');
+  function releaseSubmission(){ submitting=false; submitButton.disabled=false; }
   form.addEventListener('submit',function(e){
     e.preventDefault();
+    if(submitting) return;
     var name=document.getElementById('j-name').value.trim();
     var email=document.getElementById('j-email').value.trim();
     var consent=document.getElementById('j-consent').checked;
     if(!name){ msg.style.color='var(--accent)'; msg.textContent='Please add your name.'; return; }
     if(!consent){ msg.style.color='var(--accent)'; msg.textContent='Please tick the consent box so we may store your details.'; return; }
+    submitting=true; submitButton.disabled=true;
     msg.style.color='var(--muted)'; msg.textContent='Adding...';
     fetch('/api/support-join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       name:name, organization:document.getElementById('j-org').value.trim(), email:email,
-      campaign:c, source:'supported-page', consent_contact:true, consent_transfer:true, consent_listed:true,
+      campaign:c, source:'supported-page', consent_contact:true, consent_transfer:false, consent_listed:document.getElementById('j-public').checked,
       consent_public_list:document.getElementById('j-public').checked
     })}).then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
       .then(function(x){
         if(x.ok && x.d && x.d.ok){ form.innerHTML='<div style="color:var(--ready);font-family:\'JetBrains Mono\',monospace;font-size:12px;letter-spacing:.08em">You are on the list. Thank you.</div>'; }
-        else { msg.style.color='var(--accent)'; msg.textContent=(x.d&&x.d.error==='valid_email_required')?'That email does not look right. Leave it blank or fix it.':'Could not add you just now. Please try again.'; }
+        else { releaseSubmission(); msg.style.color='var(--accent)'; msg.textContent=(x.d&&x.d.error==='valid_email_required')?'That email does not look right. Leave it blank or fix it.':'Could not add you just now. Please try again.'; }
       })
-      .catch(function(){ msg.style.color='var(--accent)'; msg.textContent='Network hiccup. Please try again.'; });
+      .catch(function(){ releaseSubmission(); msg.style.color='var(--accent)'; msg.textContent='Network hiccup. Please try again.'; });
   });
 })();
 </script>

@@ -1,5 +1,5 @@
 import { ownerAccess } from './_owner-auth.js';
-import { fetchAllUrl } from './_sb-fetch.js';
+import { readConsentRows } from './_consent-read.js';
 export const config = { runtime: 'edge' };
 
 // Aggregate stats for the contributor-confirmation tile on the private status
@@ -28,20 +28,13 @@ import { ROSTER_SIZE } from './_contributor-roster.js';
 function json(o, s){
   return new Response(JSON.stringify(o), {
     status: s || 200,
-    headers: { 'Content-Type':'application/json', 'Access-Control-Allow-Origin':'*', 'Cache-Control':'no-store' }
+    headers: { 'Content-Type':'application/json', 'Cache-Control':'private, no-store', 'X-Robots-Tag':'noindex, nofollow', 'Referrer-Policy':'no-referrer' }
   });
 }
 
 export default async function handler(req){
   const denied = await ownerAccess(req);
   if (denied) return denied;
-  if (req.method === 'OPTIONS') {
-    return new Response(null, { status:204, headers:{
-      'Access-Control-Allow-Origin':'*',
-      'Access-Control-Allow-Methods':'GET, OPTIONS',
-      'Access-Control-Allow-Headers':'Content-Type'
-    }});
-  }
   if (req.method !== 'GET') return json({ error:'method_not_allowed' }, 405);
 
   const env = (typeof process !== 'undefined' && process.env) || {};
@@ -49,16 +42,13 @@ export default async function handler(req){
   if (!SERVICE) return json({ error:'service_key_missing' }, 503);
   const AH = { 'apikey': SERVICE, 'Authorization': 'Bearer ' + SERVICE };
 
-  const q = SB + '/rest/v1/pilot_contacts'
-    + '?select=created_at,organization,message'
-    + '&source=eq.contributor-confirm&limit=2000';
-
   let rows;
   try {
-    // Paged: a limit above Supabase's 1,000-row cap was silently truncated.
-    rows = await fetchAllUrl(q, AH);
-  } catch(e){ return json({ error:'db_unreachable' }, 502); }
-  if (!Array.isArray(rows)) rows = [];
+    rows = await readConsentRows(SB,
+      'pilot_contacts?select=created_at,organization,message&source=eq.contributor-confirm', AH);
+  } catch {
+    return json({ error:'consent_read_incomplete' }, 502);
+  }
 
   const startOfTodayUTC = new Date(); startOfTodayUTC.setUTCHours(0,0,0,0);
   const sinceMs = startOfTodayUTC.getTime();

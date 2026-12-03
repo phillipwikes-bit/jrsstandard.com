@@ -212,6 +212,7 @@ th{font-size:10px;letter-spacing:.055em}
     <a class="btn" href="#grp-research">Research</a>
     <a class="btn" href="#grp-people">People</a>
     <a class="btn" href="#grp-reach">Resources</a>
+    <a class="btn" href="#grp-financial">Financial support</a>
     <a class="btn" href="#grp-ip">IP estate</a>
     <a class="btn" href="#grp-controls">Controls</a>
   </nav>
@@ -671,6 +672,82 @@ th{font-size:10px;letter-spacing:.055em}
   </div>
 
   </details>
+
+  <details class="grp" id="grp-financial">
+    <summary><span class="gh"><h2 class="gt">Financial Support and Revenue Performance</h2><span class="gs">Receipts, conversion and work efficiency</span></span></summary>
+    <section aria-labelledby="jrs-fin-title">
+      <h3 id="jrs-fin-title">Voluntary financial support</h3>
+      <p class="note">Separate from initiative endorsements, historical checkout attempts, Decision Spellcheck sales and funded research. The $2,500 monthly objective is a scenario target, not an income forecast.</p>
+      <p id="jrs-fin-status" class="note" role="status" aria-live="polite">Financial source not yet checked. Unavailable is not zero.</p>
+      <div class="bar" style="flex-wrap:wrap;align-items:center">
+        <label for="jrs-fin-month">Reporting month (UTC)</label>
+        <select id="jrs-fin-month" disabled style="max-width:100%;min-height:44px;color:var(--text);background:var(--surface);border:1px solid var(--rule);padding:8px"><option value="">Unavailable</option></select>
+        <button class="btn" type="button" id="jrs-fin-refresh" style="min-height:44px">Refresh financial report</button>
+        <a class="btn" href="https://dashboard.stripe.com/" target="_blank" rel="noopener noreferrer">Stripe source</a>
+      </div>
+      <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-top:12px">
+        <div class="card"><div class="cv hot" data-jrs-fin="support.net_cents" data-format="money">Unavailable</div><div class="ck">Net support receipts</div></div>
+        <div class="card"><div class="cv" data-jrs-fin="target_fraction" data-format="percent">Unavailable</div><div class="ck">Share of $2,500 objective</div></div>
+        <div class="card"><div class="cv" data-jrs-fin="support.completed_payments">Unavailable</div><div class="ck">Completed support payments</div></div>
+        <div class="card"><div class="cv" data-jrs-fin="activity.independent_contributors">Unavailable</div><div class="ck">Verified independent contributors</div></div>
+        <div class="card"><div class="cv" data-jrs-fin="support_net_per_hour_cents" data-format="money">Unavailable</div><div class="ck">Net receipts per support work hour</div></div>
+        <div class="card"><div class="cv" data-jrs-fin="support_after_cost_cents" data-format="money">Unavailable</div><div class="ck">Support receipts after direct costs</div></div>
+      </div>
+      <h3>Financial reconciliation (USD)</h3>
+      <div class="tablewrap"><table>
+        <caption>Separate revenue populations, net provider fees and reversals recognized in the reporting month. Stripe test-mode payments are never included; make any test payment in test mode, not live mode, or it will count.</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Financial support</th><th scope="col">Software and licensing</th><th scope="col">Funded research</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Gross receipts</th><td data-jrs-fin="support.gross_cents" data-format="money">Unavailable</td><td data-jrs-fin="software.gross_cents" data-format="money">Unavailable</td><td data-jrs-fin="funded_research.gross_cents" data-format="money">Unavailable</td></tr>
+          <tr><th scope="row">Net provider fees</th><td data-jrs-fin="support.fees_net_cents" data-format="money">Unavailable</td><td data-jrs-fin="software.fees_net_cents" data-format="money">Unavailable</td><td data-jrs-fin="funded_research.fees_net_cents" data-format="money">Unavailable</td></tr>
+          <tr><th scope="row">Refunds</th><td data-jrs-fin="support.refunds_cents" data-format="money">Unavailable</td><td data-jrs-fin="software.refunds_cents" data-format="money">Unavailable</td><td data-jrs-fin="funded_research.refunds_cents" data-format="money">Unavailable</td></tr>
+          <tr><th scope="row">Net dispute adjustments</th><td data-jrs-fin="support.disputes_net_cents" data-format="money">Unavailable</td><td data-jrs-fin="software.disputes_net_cents" data-format="money">Unavailable</td><td data-jrs-fin="funded_research.disputes_net_cents" data-format="money">Unavailable</td></tr>
+          <tr><th scope="row">Net receipts</th><td data-jrs-fin="support.net_cents" data-format="money">Unavailable</td><td data-jrs-fin="software.net_cents" data-format="money">Unavailable</td><td data-jrs-fin="funded_research.net_cents" data-format="money">Unavailable</td></tr>
+          <tr><th scope="row">Completed payments</th><td data-jrs-fin="support.completed_payments">Unavailable</td><td data-jrs-fin="software.completed_payments">Unavailable</td><td data-jrs-fin="funded_research.completed_payments">Unavailable</td></tr>
+        </tbody></table></div>
+      <h3>Financial support activity and efficiency</h3>
+      <div class="tablewrap"><table><tbody>
+        <tr><th scope="row">Resources and Support page views</th><td data-jrs-fin="activity.page_views">Unavailable</td></tr>
+        <tr><th scope="row">Checkout starts</th><td data-jrs-fin="activity.checkout_starts">Unavailable</td></tr>
+        <tr><th scope="row">Matched completed checkouts</th><td data-jrs-fin="activity.matched_checkout_completions">Unavailable</td></tr>
+        <tr><th scope="row">Matched checkout conversion</th><td data-jrs-fin="checkout_conversion" data-format="percent">Unavailable</td></tr>
+        <tr><th scope="row">Unique outreach recipients</th><td data-jrs-fin="activity.unique_recipients">Unavailable</td></tr>
+        <tr><th scope="row">Recipients with attributed payments</th><td data-jrs-fin="activity.attributed_recipients">Unavailable</td></tr>
+        <tr><th scope="row">Matched recipient conversion</th><td data-jrs-fin="recipient_conversion" data-format="percent">Unavailable</td></tr>
+        <tr><th scope="row">Contributors with unknown attribution</th><td data-jrs-fin="activity.unknown_attribution_contributors">Unavailable</td></tr>
+        <tr><th scope="row">Total support work hours</th><td data-jrs-fin="activity.work_minutes" data-format="hours">Unavailable</td></tr>
+        <tr><th scope="row">Direct support costs</th><td data-jrs-fin="activity.support_cost_cents" data-format="money">Unavailable</td></tr>
+        <tr><th scope="row">After-cost receipts per work hour</th><td data-jrs-fin="support_after_cost_per_hour_cents" data-format="money">Unavailable</td></tr>
+      </tbody></table></div>
+      <p class="note">Net receipts deduct net fees, refunds and net dispute adjustments. Recovered fees or disputes can be negative adjustments. Ratios require a verified matched population and nonzero denominator. Page views are not unique people. Unknown attribution is not assigned to outreach. Direct costs and all support-related working time must come from reconciled records. Figures are not after-tax income.</p>
+      <p id="jrs-fin-sources" class="note">No source loaded yet.</p>
+    </section>
+  </details>
+<script>
+(function(){
+ 'use strict';
+ var group=document.getElementById('grp-financial'),status=document.getElementById('jrs-fin-status'),select=document.getElementById('jrs-fin-month'),button=document.getElementById('jrs-fin-refresh'),sources=document.getElementById('jrs-fin-sources');
+ var cells=group.querySelectorAll('[data-jrs-fin]'),reports=[],loading=false,attempted=false,stripeNote='';
+ var STRIPE_NOTES={not_configured:'Automatic Stripe source not connected.',key_rejected:'Automatic Stripe source refused: the key must be a restricted live key (rk_live_). Support figures from Stripe are unavailable.',unavailable:'Automatic Stripe source could not be read just now. Its figures are unavailable, not zero.',ok:'Automatic Stripe source connected.'};
+ var money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}),number=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
+ function display(v,fmt){if(typeof v!=='number'||!Number.isFinite(v))return 'Unavailable';if(fmt==='money')return money.format(v/100);if(fmt==='percent')return number.format(v*100)+'%';if(fmt==='hours')return number.format(v/60);return number.format(v);}
+ function render(r){cells.forEach(function(el){var v=r;el.dataset.jrsFin.split('.').forEach(function(k){v=v==null?null:v[k]});el.textContent=display(v,el.dataset.format);});
+  if(!r){sources.textContent=stripeNote||'No source loaded.';return;}
+  status.textContent='Reporting month '+r.month+' (UTC); source cutoff '+r.as_of+'. '+(r.support_source_kind==='stripe_automatic'?'Support figures read automatically from Stripe (live payments only); other columns come from the reconciled report where one exists.':'Owner-reconciled aggregate report.');
+  sources.textContent='Source references: support '+(r.support.source||'unavailable')+'; software '+(r.software.source||'unavailable')+'; funded research '+(r.funded_research.source||'unavailable')+'; activity '+(r.activity_source||'unavailable')+'; work and costs '+(r.work_source||'unavailable')+'.'+(stripeNote?' '+stripeNote:'');
+ }
+ function clear(message){reports=[];stripeNote='';select.replaceChildren(new Option('Unavailable',''));select.disabled=true;render(null);status.textContent=message;}
+ async function load(){if(loading)return;loading=true;attempted=true;button.disabled=true;var previous=select.value;clear('Checking owner-reconciled financial source...');
+  try{var response=await fetch('/api/owner-financial-performance',{credentials:'same-origin',cache:'no-store'});
+   if(!response.ok){clear(response.status===503?'Financial source not configured. Unavailable is not zero.':'Financial source unavailable or access denied. No incomplete figures shown.');return;}
+   var d=await response.json();if(!d||d.ok!==true||(d.source_scope!=='owner_reconciled_monthly_aggregates'&&d.source_scope!=='stripe_automatic_monthly_aggregates')||typeof d.automated_stripe!=='boolean'||!Array.isArray(d.reports)||!d.reports.length)throw Error('invalid_source');
+   stripeNote=(d.stripe&&STRIPE_NOTES[d.stripe.status])||'';
+   reports=d.reports;select.replaceChildren();reports.forEach(function(r){if(!r||typeof r.month!=='string'||!r.support||!r.software||!r.funded_research||!r.activity)throw Error('invalid_row');select.add(new Option(r.month,r.month));});
+   select.disabled=false;select.value=reports.some(function(r){return r.month===previous})?previous:reports[0].month;render(reports.find(function(r){return r.month===select.value}));
+  }catch{clear('Unable to verify financial source. Unavailable is not zero.');}finally{loading=false;button.disabled=false;}}
+ select.addEventListener('change',function(){render(reports.find(function(r){return r.month===select.value}));});button.addEventListener('click',load);group.addEventListener('toggle',function(){if(group.open&&!attempted)load();});if(group.open)load();
+})();
+</script>
 
   <details class="grp" id="grp-ip">
     <summary><span class="gh"><h2 class="gt">IP estate and assets</h2><span class="gs">Sale readiness, Tier II, dossier</span></span></summary>

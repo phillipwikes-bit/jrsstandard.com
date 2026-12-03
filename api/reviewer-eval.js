@@ -1,3 +1,4 @@
+import { writeAccepted } from './evaluation-write.mjs';
 export const config = { runtime: 'edge' };
 
 // Reviewer evaluation: anonymized baseline metrics.
@@ -162,6 +163,8 @@ export default async function handler(req){
   if (!SERVICE) return json({ error: 'service_key_missing' }, 503);
 
   let b; try { b = await req.json(); } catch(e){ return json({ error: 'invalid_json' }, 400); }
+  if (!b || typeof b !== 'object' || Array.isArray(b)) return json({ error: 'invalid_json' }, 400);
+  if (!b.answers || typeof b.answers !== 'object' || Array.isArray(b.answers)) return json({ error: 'invalid_answers' }, 400);
 
   const H = { 'apikey': SERVICE, 'Authorization': 'Bearer ' + SERVICE,
               'Content-Type': 'application/json', 'Prefer': 'return=minimal' };
@@ -244,7 +247,7 @@ export default async function handler(req){
                   code: '' });
   }
   try {
-    await fetch(SB + '/rest/v1/interaction_events', {
+    const accepted = await writeAccepted(SB + '/rest/v1/interaction_events', {
       method: 'POST', headers: H,
       body: JSON.stringify({ source: 'reviewer-eval', type: 'evaluation', payload: {
         answers: answers,
@@ -258,6 +261,7 @@ export default async function handler(req){
         src: clean(b.src, 40).toLowerCase().replace(/[^a-z0-9_-]/g, '')
       }})
     });
+    if (!accepted) return json({ error: 'record_failed' }, 502);
   } catch (e) {
     return json({ error: 'record_failed' }, 502);
   }
@@ -326,7 +330,7 @@ export default async function handler(req){
       consent_transfer: true,
       ts: new Date().toISOString()
     };
-    const iRes = await fetch(SB + '/rest/v1/pilot_contacts', {
+    const incentiveAccepted = await writeAccepted(SB + '/rest/v1/pilot_contacts', {
       method: 'POST',
       headers: { 'apikey': SERVICE, 'Authorization': 'Bearer ' + SERVICE,
                  'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
@@ -334,10 +338,8 @@ export default async function handler(req){
                              message: JSON.stringify(iPayload),
                              source: 'reviewer-eval-incentive' })
     });
-    if (!iRes.ok) {
-      const t = await iRes.text();
-      return json({ error: 'incentive_insert_failed', recorded: true,
-                    status: iRes.status, detail: String(t).slice(0, 300) }, 502);
+    if (!incentiveAccepted) {
+      return json({ error: 'incentive_insert_failed', recorded: true }, 502);
     }
     incentive = true;
     // Owner email alert, sent only AFTER the row is stored. Carries the

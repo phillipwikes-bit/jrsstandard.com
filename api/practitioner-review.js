@@ -23,26 +23,32 @@ const ROLES = ['', 'AI governance', 'Investigations or HR', 'Civil rights, EEO o
 
 function json(obj, status) {
   return new Response(JSON.stringify(obj), { status: status || 200, headers: {
-    'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' } });
+    'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
 }
 function clean(v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, max); }
 
 export default async function handler(req) {
-  if (req.method === 'OPTIONS') {
-    return new Response(null, { status: 204, headers: {
-      'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' } });
-  }
   if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
-
-  let b; try { b = await req.json(); } catch (e) { return json({ error: 'invalid_json' }, 400); }
-
-  if (!b || typeof b !== 'object' || Array.isArray(b)) return json({ error: 'invalid_json' }, 400);
+  if (req.headers.get('origin') !== new URL(req.url).origin) return json({ error: 'origin_not_allowed' }, 403);
+  if ((req.headers.get('content-type') || '').split(';')[0].trim().toLowerCase() !== 'application/json')
+    return json({ error: 'json_required' }, 415);
+  if (Number(req.headers.get('content-length') || 0) > 40000) return json({ error: 'request_too_large' }, 413);
+  let b;
+  try {
+    const raw = await req.text();
+    if (new TextEncoder().encode(raw).length > 40000) return json({ error: 'request_too_large' }, 413);
+    b = JSON.parse(raw);
+    if (!b || typeof b !== 'object' || Array.isArray(b)) return json({ error: 'invalid_json' }, 400);
+  } catch { return json({ error: 'invalid_json' }, 400); }
   if (b.kind !== 'pilot-interest' && Date.now() >= STUDY_CLOSE_AT) return json({ error: 'study_closed' }, 410);
 
   // Honeypot: a filled hidden field is an automated submission. Accept quietly
   // so the sender learns nothing, and store nothing.
   if (clean(b.website, 200)) return json({ ok: true });
 
+  for (const key of ['kind','website','record_id','answer','rely','role','years','name','email','rid','src']) {
+    if (b[key] != null && typeof b[key] !== 'string') return json({ error: 'invalid_field' }, 400);
+  }
   const record = clean(b.record_id, 20);
   if (RECORDS.indexOf(record) === -1) return json({ error: 'unknown_record' }, 400);
 
@@ -87,7 +93,7 @@ export default async function handler(req) {
     ts: payload.ts, contactNotice: b.contact_relay_notice === true} : null);
 }
 
-function validEmail(email) { return email.indexOf('@') > 0 && email.indexOf('.') >= 0; }
+function validEmail(email) { return /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email); }
 
 function serviceHeaders() {
   const env = (typeof process !== 'undefined' && process.env) || {};
@@ -153,7 +159,9 @@ async function insertRow(row, alert) {
   if (isResearchRow(row) && Date.now() >= STUDY_CLOSE_AT) return json({ error: 'study_closed' }, 410);
   const H = serviceHeaders();
   if (!H) return json({ error: 'service_key_missing' }, 503);
-  const res = await fetch(SB + '/rest/v1/pilot_contacts', { method: 'POST', headers: H, body: JSON.stringify(row) });
+  let res;
+  try { res = await fetch(SB + '/rest/v1/pilot_contacts', { method: 'POST', headers: H, body: JSON.stringify(row) }); }
+  catch { return json({ error: 'db_insert_failed' }, 502); }
   if (!res.ok) {
     // The database cutoff trigger is authoritative for in-flight requests.
     // Only its specific rejection becomes a study-closed response.

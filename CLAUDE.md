@@ -265,7 +265,7 @@ Never substitute automation for judgment. Never manufacture legal certainty. Nev
 | Copyright line | `© 2026 Phillip Wikes · JRS™` |
 | Training storage key | `jrs-training-progress` |
 
-**Never use** a Gmail address or a LinkedIn URL as a primary contact. All public PDF links point to `JRS-Standard.pdf`; `Wikes_Record-Level-Controls_AI-Assisted-Documentation.pdf` was removed in June 2026 and must not be reintroduced.
+**Never use** a Gmail address or a LinkedIn URL as a primary contact. One narrow, recorded exception (owner decision D14, applied 2026-12-03): Decision Spellcheck is maintained separately from the JRS IP, so a mailto to the owner's own mailbox is permitted only on a Decision Spellcheck link, meaning a subject beginning "Decision Spellcheck" or any link on `decision-spellcheck-merchant.html`. `scripts/audit_all_links.py::ds_exception` enforces exactly that boundary and still fails every other use. All public PDF links point to `JRS-Standard.pdf`; `Wikes_Record-Level-Controls_AI-Assisted-Documentation.pdf` was removed in June 2026 and must not be reintroduced.
 
 ## 36.2 Security hard constraints
 

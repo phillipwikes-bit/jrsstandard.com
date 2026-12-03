@@ -1,5 +1,5 @@
 import { ownerAccess } from './_owner-auth.js';
-import { fetchAllUrl } from './_sb-fetch.js';
+import { readConsentRows } from './_consent-read.js';
 export const config = { runtime: 'edge' };
 
 // Aggregate stats for the co-author confirmation tile on the private status
@@ -29,8 +29,9 @@ function json(o, s){
     status: s || 200,
     headers: {
       'Content-Type': 'application/json',
-      'Access-Control-Allow-Origin': '*',
-      'Cache-Control': 'no-store'
+      'Cache-Control': 'private, no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Referrer-Policy': 'no-referrer'
     }
   });
 }
@@ -53,16 +54,13 @@ export default async function handler(req){
   // adding a co-author cannot leave a hand-written total behind.
   const expected = Object.keys(ROSTER).map(function(k){ return ROSTER[k].code; }).sort();
 
-  let rows = [];
+  let rows;
   try {
-    const url = SB + '/rest/v1/pilot_contacts?select=created_at,organization,message'
-      + '&source=eq.coauthor-confirm&limit=2000';
-    // Paged: a limit above Supabase's 1,000-row cap was silently truncated.
-    rows = await fetchAllUrl(url, H);
-  } catch (e) {
-    return json({ error: 'db_unreachable' }, 502);
+    rows = await readConsentRows(SB,
+      'pilot_contacts?select=created_at,organization,message&source=eq.coauthor-confirm', H);
+  } catch {
+    return json({ error: 'consent_read_incomplete' }, 502);
   }
-  if (!Array.isArray(rows)) rows = [];
 
   // A co-author may reopen their link and change an answer. The latest row per
   // code is the one that counts, so a person who confirms twice is counted once
@@ -116,7 +114,6 @@ export default async function handler(req){
     consent_keep_yes: keepYes,
     answers: answered,
     note: 'Aggregate and per-code answers only. No name, email, organisation or '
-        + 'free-text note is exposed by this endpoint. A code identifies nobody '
-        + 'outside the private co-author roster.'
+        + 'free-text note is exposed by this endpoint. Per-code responses are restricted to authorized owner access.'
   });
 }
