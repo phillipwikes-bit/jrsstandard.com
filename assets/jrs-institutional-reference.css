@@ -1830,3 +1830,11 @@ body.jrs-institutional.jrs-campaign-page .button.primary:hover{
   }
  }
 }
+
+/* Keep the menu icon and label together in the shared phone-width control. */
+@media (max-width: 760px) {
+  html body.jrs-institutional.jrs-nav-ready button.jrs-global-nav-toggle[aria-controls="jrs-global-nav-links"] {
+    justify-content: flex-end !important;
+    gap: 9px;
+  }
+}
