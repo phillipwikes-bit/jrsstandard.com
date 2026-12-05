@@ -548,15 +548,28 @@
    const eyeSize=eye?parseFloat(w.getComputedStyle(eye).fontSize):null;
    const readingScaleValid=eyeSize===null || eyeSize>=12;
    const siteMenuLabel=toggle?.textContent?.replace(/\\s+/g,' ').trim()||'';
-   const siteMenuJustify=toggle ? w.getComputedStyle(toggle).justifyContent : null;
-   const siteMenuGrouped=!narrow ||
-     (siteMenuJustify==='flex-end' &&
-      /site menu/i.test(siteMenuLabel));
+   const siteMenuStyle=toggle ? w.getComputedStyle(toggle) : null;
+   const siteMenuJustify=siteMenuStyle?.justifyContent ?? null;
+   const iconRect=toggle?.children[0]?.getBoundingClientRect();
+   const labelRect=toggle?.children[1]?.getBoundingClientRect();
+   const buttonRect=toggle?.getBoundingClientRect();
+   const siteMenuGap=iconRect && labelRect ? labelRect.left-iconRect.right : null;
+   const siteMenuRightInset=buttonRect && labelRect ? buttonRect.right-labelRect.right : null;
+   const expectedInset=siteMenuStyle ? parseFloat(siteMenuStyle.paddingRight)+parseFloat(siteMenuStyle.borderRightWidth) : null;
+   // Chromium may serialize flex-end as flow-end; require the actual grouped placement.
+   const siteMenuGrouped=!narrow || (
+     ['flex-end','flow-end'].includes(siteMenuJustify) &&
+     /site menu/i.test(siteMenuLabel) &&
+     !!iconRect?.width && !!labelRect?.width &&
+     siteMenuGap!==null && siteMenuGap>=0 && siteMenuGap<=16 &&
+     siteMenuRightInset!==null && expectedInset!==null &&
+     Math.abs(siteMenuRightInset-expectedInset)<=4
+   );
    const ok=!!action && top>=0 && top<=item.maxTop && scrollWidth<=vw &&
       controlsValid && documentCenteredValid && documentIndexValid && roleFocusValid && scenarioNavValid && workedExampleTabsValid && simulationControlsValid && moduleDisclosureValid && enrollmentDialogValid && trainingJourneyValid && catalogValid && searchControlBordersValid && contrastValid && metadataValid && editorialValid && readingScaleValid && siteMenuGrouped && (narrow? (buttonDisplay!=='none' && before==='none' && opened && closed && escapeClosed && focusLeaveClosed): buttonDisplay==='none');
    records.push({page:item.page,width:item.width,top,limit:item.maxTop,scrollWidth,viewport:vw,
      menuPresent:!!toggle,menuInitially:before,menuOpened:opened,menuClosed:closed,
-     escapeClosed,focusLeaveClosed,controlsValid,documentCenteredValid,documentIndexValid,roleFocusValid,roleFocusIssue,scenarioNavValid,workedExampleTabsValid,simulationControlsValid,moduleDisclosureValid,enrollmentDialogValid,enrollmentDialogIssue,trainingJourneyValid,trainingJourneyIssue,catalogValid,catalogIssue,searchControlBorderContrast,searchControlBordersValid,activeForeground,activeRawBackground,activeBackground,activeContrast,contrastValid,metaFontSize,metadataValid,editorialValid,editorialIssue,eyeSize,readingScaleValid,siteMenuLabel,siteMenuJustify,siteMenuGrouped,overflowElements,
+     escapeClosed,focusLeaveClosed,controlsValid,documentCenteredValid,documentIndexValid,roleFocusValid,roleFocusIssue,scenarioNavValid,workedExampleTabsValid,simulationControlsValid,moduleDisclosureValid,enrollmentDialogValid,enrollmentDialogIssue,trainingJourneyValid,trainingJourneyIssue,catalogValid,catalogIssue,searchControlBorderContrast,searchControlBordersValid,activeForeground,activeRawBackground,activeBackground,activeContrast,contrastValid,metaFontSize,metadataValid,editorialValid,editorialIssue,eyeSize,readingScaleValid,siteMenuLabel,siteMenuJustify,siteMenuGap,siteMenuRightInset,siteMenuGrouped,overflowElements,
      menuButtonDisplay:buttonDisplay,title,pass:ok});
   }catch(e){records.push({page:item.page,width:item.width,pass:false,error:String(e)});}
   f.remove();

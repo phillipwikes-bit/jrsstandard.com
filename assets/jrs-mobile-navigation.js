@@ -36,8 +36,6 @@
     var button=document.createElement('button');
     button.type='button';
     button.className='jrs-global-nav-toggle';
-    // Keep the icon and label grouped even where a legacy stylesheet styles the button.
-    button.style.setProperty('justify-content','flex-end','important');
     button.setAttribute('aria-controls','jrs-global-nav-links');
     button.setAttribute('aria-expanded','false');
     button.setAttribute('aria-label','Site menu');
